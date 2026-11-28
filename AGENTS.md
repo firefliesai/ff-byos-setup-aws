@@ -18,7 +18,7 @@ terraform fmt -check
 
 Follow [README.md](README.md) for deployment. Set `bucket_name`, `access_key`, and `secret_key` in your local `terraform.tfvars`. The AWS provider reads the two key variables explicitly. Run the documented `terraform init`, review `terraform plan`, then run `terraform apply` only for an authorized deployment. Initialization needs network access but no AWS keys. Plan and apply need customer AWS credentials.
 
-To reuse a bucket in the customer AWS account, set `bucket_name` to its name. After initialization and before plan or apply, run these imports with customer AWS credentials. Replace `BUCKET_NAME` with the bucket's name:
+To reuse a bucket in the customer AWS account, set `bucket_name` to its name. The bucket must be in `us-east-2`, the provider region in [main.tf](main.tf), unless you confirm a region change with Fireflies first. After initialization and before plan or apply, run these imports with customer AWS credentials. Replace `BUCKET_NAME` with the bucket's name:
 
 1. Import the bucket with `terraform import aws_s3_bucket.fireflies-ai-aws-byos-bucket BUCKET_NAME`.
 2. If the bucket already has CORS rules, import them with `terraform import aws_s3_bucket_cors_configuration.fireflies-ai-aws-byos-bucket BUCKET_NAME`.
