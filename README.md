@@ -51,7 +51,10 @@ s3:PutObjectAcl
 s3:ListBucket
 s3:GetBucketAcl
 s3:GetBucketPolicy
+s3:GetBucketCors
 ```
+
+`s3:GetBucketCors` is read-only: Fireflies reads the bucket's CORS rules during setup to tell you whether the rule in `bucket.tf` is there. It never changes them.
 
 These permissions are not wildcard permissions and are bound to the bucket specified by the customer.  This is defined in the condition section of the permissions.tf file
 

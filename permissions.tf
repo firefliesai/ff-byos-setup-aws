@@ -38,6 +38,7 @@ resource "aws_iam_policy" "bucket_permissions_policy" {
           "s3:ListBucket",
           "s3:GetBucketAcl",
           "s3:GetBucketPolicy",
+          "s3:GetBucketCors",
         ],
         Resource = [
           # "arn:aws:s3:::${var.bucket_name}",
